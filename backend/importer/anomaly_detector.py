@@ -19,62 +19,89 @@ def detect_anomalies(parsed_rows, all_anomalies):
         for j, row2 in enumerate(parsed_rows):
             if j <= i:
                 continue
-            if (
-                row1['date']
-                and row2['date']
-                and row1['date'] == row2['date']
-                and row1['paid_by']
-                and row1['paid_by'] == row2['paid_by']
-            ):
-                desc_sim = similarity(row1['description'], row2['description'])
-                if desc_sim > 0.6:
-                    if row1['amount'] == row2['amount']:
-                        all_anomalies.append({
-                            'row': row2['row_number'],
-                            'type': 'duplicate_exact',
-                            'severity': 'warning',
-                            'description': (
-                                f'Possible duplicate of row '
-                                f'{row1["row_number"]}: '
-                                f'"{row1["description"]}" and '
-                                f'"{row2["description"]}" - same date, '
-                                f'payer, amount'
-                            ),
-                            'original': row2['description'],
-                            'corrected': (
-                                f'Duplicate of row {row1["row_number"]}'
-                            ),
-                            'action': 'pending_approval',
-                            'needs_approval': True,
-                        })
-                        row2['_flag_duplicate'] = True
-                        row2['_duplicate_of'] = row1['row_number']
-                    else:
-                        all_anomalies.append({
-                            'row': row1['row_number'],
-                            'type': 'duplicate_conflict',
-                            'severity': 'warning',
-                            'description': (
-                                f'Conflicting entries: row '
-                                f'{row1["row_number"]} '
-                                f'("{row1["description"]}" '
-                                f'{row1["amount"]}) vs row '
-                                f'{row2["row_number"]} '
-                                f'("{row2["description"]}" '
-                                f'{row2["amount"]}). Note on row '
-                                f'{row2["row_number"]}: '
-                                f'"{row2["notes"]}"'
-                            ),
-                            'original': (
-                                f'{row1["amount"]} vs {row2["amount"]}'
-                            ),
-                            'corrected': '',
-                            'action': 'pending_approval',
-                            'needs_approval': True,
-                        })
-                        row1['_flag_conflict'] = True
-                        row2['_flag_conflict'] = True
-                        row2['_conflict_with'] = row1['row_number']
+            if not row1['date'] or not row2['date'] or row1['date'] != row2['date']:
+                continue
+
+            desc_sim = similarity(row1['description'], row2['description'])
+            if desc_sim < 0.45:
+                continue
+
+            same_payer = row1['paid_by'] and row1['paid_by'] == row2['paid_by']
+
+            if same_payer and desc_sim > 0.6:
+                if row1['amount'] == row2['amount']:
+                    # Exact duplicate - same payer, same amount
+                    all_anomalies.append({
+                        'row': row2['row_number'],
+                        'type': 'duplicate_exact',
+                        'severity': 'warning',
+                        'description': (
+                            f'Possible duplicate of row '
+                            f'{row1["row_number"]}: '
+                            f'"{row1["description"]}" and '
+                            f'"{row2["description"]}" - same date, '
+                            f'payer, amount'
+                        ),
+                        'original': row2['description'],
+                        'corrected': (
+                            f'Duplicate of row {row1["row_number"]}'
+                        ),
+                        'action': 'pending_approval',
+                        'needs_approval': True,
+                    })
+                    row2['_flag_duplicate'] = True
+                    row2['_duplicate_of'] = row1['row_number']
+                else:
+                    # Same payer, different amounts
+                    all_anomalies.append({
+                        'row': row1['row_number'],
+                        'type': 'duplicate_conflict',
+                        'severity': 'warning',
+                        'description': (
+                            f'Conflicting entries: row '
+                            f'{row1["row_number"]} '
+                            f'("{row1["description"]}" '
+                            f'{row1["amount"]}) vs row '
+                            f'{row2["row_number"]} '
+                            f'("{row2["description"]}" '
+                            f'{row2["amount"]}). Note on row '
+                            f'{row2["row_number"]}: '
+                            f'"{row2["notes"]}"'
+                        ),
+                        'original': (
+                            f'{row1["amount"]} vs {row2["amount"]}'
+                        ),
+                        'corrected': '',
+                        'action': 'pending_approval',
+                        'needs_approval': True,
+                    })
+                    row1['_flag_conflict'] = True
+                    row2['_flag_conflict'] = True
+                    row2['_conflict_with'] = row1['row_number']
+            elif not same_payer and desc_sim > 0.45:
+                # Different payers logged the same expense (e.g. Thalassa dinner)
+                all_anomalies.append({
+                    'row': row2['row_number'],
+                    'type': 'duplicate_conflict',
+                    'severity': 'warning',
+                    'description': (
+                        f'Possible double-logged expense: row '
+                        f'{row1["row_number"]} '
+                        f'("{row1["description"]}" {row1["amount"]} by {row1["paid_by"]}) '
+                        f'vs row {row2["row_number"]} '
+                        f'("{row2["description"]}" {row2["amount"]} by {row2["paid_by"]}). '
+                        f'Note: "{row2["notes"]}"'
+                    ),
+                    'original': (
+                        f'{row1["paid_by"]}:{row1["amount"]} vs {row2["paid_by"]}:{row2["amount"]}'
+                    ),
+                    'corrected': '',
+                    'action': 'pending_approval',
+                    'needs_approval': True,
+                })
+                row1['_flag_conflict'] = True
+                row2['_flag_conflict'] = True
+                row2['_conflict_with'] = row1['row_number']
 
     # Rule 2: Detect settlements disguised as expenses
     for row in parsed_rows:

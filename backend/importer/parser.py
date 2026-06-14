@@ -33,13 +33,14 @@ def parse_amount(raw_amount):
         ))
         cleaned = cleaned.replace(',', '')
 
-    if cleaned != str(raw_amount).strip():
-        if not any(a[0] == 'format_comma_in_amount' for a in anomalies):
-            anomalies.append((
-                'format_whitespace_in_amount',
-                f'Amount has extra whitespace: "{raw_amount}"',
-                raw_amount,
-            ))
+    # Detect whitespace in amount
+    raw_str = str(raw_amount)
+    if raw_str != raw_str.strip():
+        anomalies.append((
+            'format_whitespace_in_amount',
+            f'Amount has extra whitespace: "{raw_amount}"',
+            raw_amount,
+        ))
 
     try:
         amount = Decimal(cleaned)
