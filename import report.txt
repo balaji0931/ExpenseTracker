@@ -1,0 +1,392 @@
+=======================================
+          FAIRSHARE IMPORT REPORT      
+=======================================
+File: expenses export.csv
+Total rows parsed: 42
+Total anomalies detected: 38
+=======================================
+
+--- Anomaly #1 ---
+Row: 7
+Type: format_comma_in_amount
+Severity: info
+Description: Amount contains comma: "1,200"
+Original Value: 1,200
+Corrected Value: 1200
+Action Taken: auto_corrected
+Needs Approval: False
+
+--- Anomaly #2 ---
+Row: 9
+Type: format_name_normalized
+Severity: info
+Description: Name "priya" normalized to "Priya"
+Original Value: priya
+Corrected Value: Priya
+Action Taken: auto_corrected
+Needs Approval: False
+
+--- Anomaly #3 ---
+Row: 10
+Type: format_fractional_amount
+Severity: info
+Description: Amount has fractional paisa: 899.995, rounded to 900.00
+Original Value: 899.995
+Corrected Value: 900.00
+Action Taken: auto_corrected
+Needs Approval: False
+
+--- Anomaly #4 ---
+Row: 13
+Type: missing_payer
+Severity: error
+Description: No payer specified for "House cleaning supplies"
+Original Value: 
+Corrected Value: 
+Action Taken: pending_approval
+Needs Approval: True
+
+--- Anomaly #5 ---
+Row: 16
+Type: format_ambiguous_date
+Severity: warning
+Description: Date "01/03/2026" is ambiguous (DD/MM or MM/DD?). Using DD/MM/YYYY → 2026-03-01
+Original Value: 01/03/2026
+Corrected Value: 2026-03-01
+Action Taken: pending_approval
+Needs Approval: True
+
+--- Anomaly #6 ---
+Row: 18
+Type: format_ambiguous_date
+Severity: warning
+Description: Date "05/03/2026" is ambiguous (DD/MM or MM/DD?). Using DD/MM/YYYY → 2026-03-05
+Original Value: 05/03/2026
+Corrected Value: 2026-03-05
+Action Taken: pending_approval
+Needs Approval: True
+
+--- Anomaly #7 ---
+Row: 19
+Type: format_ambiguous_date
+Severity: warning
+Description: Date "08/03/2026" is ambiguous (DD/MM or MM/DD?). Using DD/MM/YYYY → 2026-03-08
+Original Value: 08/03/2026
+Corrected Value: 2026-03-08
+Action Taken: pending_approval
+Needs Approval: True
+
+--- Anomaly #8 ---
+Row: 20
+Type: format_ambiguous_date
+Severity: warning
+Description: Date "09/03/2026" is ambiguous (DD/MM or MM/DD?). Using DD/MM/YYYY → 2026-03-09
+Original Value: 09/03/2026
+Corrected Value: 2026-03-09
+Action Taken: pending_approval
+Needs Approval: True
+
+--- Anomaly #9 ---
+Row: 21
+Type: format_ambiguous_date
+Severity: warning
+Description: Date "10/03/2026" is ambiguous (DD/MM or MM/DD?). Using DD/MM/YYYY → 2026-03-10
+Original Value: 10/03/2026
+Corrected Value: 2026-03-10
+Action Taken: pending_approval
+Needs Approval: True
+
+--- Anomaly #10 ---
+Row: 22
+Type: format_ambiguous_date
+Severity: warning
+Description: Date "10/03/2026" is ambiguous (DD/MM or MM/DD?). Using DD/MM/YYYY → 2026-03-10
+Original Value: 10/03/2026
+Corrected Value: 2026-03-10
+Action Taken: pending_approval
+Needs Approval: True
+
+--- Anomaly #11 ---
+Row: 23
+Type: format_ambiguous_date
+Severity: warning
+Description: Date "11/03/2026" is ambiguous (DD/MM or MM/DD?). Using DD/MM/YYYY → 2026-03-11
+Original Value: 11/03/2026
+Corrected Value: 2026-03-11
+Action Taken: pending_approval
+Needs Approval: True
+
+--- Anomaly #12 ---
+Row: 24
+Type: format_ambiguous_date
+Severity: warning
+Description: Date "11/03/2026" is ambiguous (DD/MM or MM/DD?). Using DD/MM/YYYY → 2026-03-11
+Original Value: 11/03/2026
+Corrected Value: 2026-03-11
+Action Taken: pending_approval
+Needs Approval: True
+
+--- Anomaly #13 ---
+Row: 25
+Type: format_ambiguous_date
+Severity: warning
+Description: Date "11/03/2026" is ambiguous (DD/MM or MM/DD?). Using DD/MM/YYYY → 2026-03-11
+Original Value: 11/03/2026
+Corrected Value: 2026-03-11
+Action Taken: pending_approval
+Needs Approval: True
+
+--- Anomaly #14 ---
+Row: 26
+Type: format_ambiguous_date
+Severity: warning
+Description: Date "12/03/2026" is ambiguous (DD/MM or MM/DD?). Using DD/MM/YYYY → 2026-03-12
+Original Value: 12/03/2026
+Corrected Value: 2026-03-12
+Action Taken: pending_approval
+Needs Approval: True
+
+--- Anomaly #15 ---
+Row: 27
+Type: format_date_incomplete
+Severity: info
+Description: Date "Mar 14" has no year. Assumed 2026 → 2026-03-14
+Original Value: Mar 14
+Corrected Value: 2026-03-14
+Action Taken: auto_corrected
+Needs Approval: False
+
+--- Anomaly #16 ---
+Row: 27
+Type: format_name_normalized
+Severity: info
+Description: Name "rohan" normalized to "Rohan"
+Original Value: rohan
+Corrected Value: Rohan
+Action Taken: auto_corrected
+Needs Approval: False
+
+--- Anomaly #17 ---
+Row: 28
+Type: format_date_nonstandard
+Severity: info
+Description: Date "15/03/2026" parsed as DD/MM/YYYY → 2026-03-15
+Original Value: 15/03/2026
+Corrected Value: 2026-03-15
+Action Taken: auto_corrected
+Needs Approval: False
+
+--- Anomaly #18 ---
+Row: 28
+Type: missing_currency
+Severity: warning
+Description: No currency specified. Defaulting to INR.
+Original Value: 
+Corrected Value: INR
+Action Taken: auto_corrected
+Needs Approval: True
+
+--- Anomaly #19 ---
+Row: 29
+Type: format_date_nonstandard
+Severity: info
+Description: Date "18/03/2026" parsed as DD/MM/YYYY → 2026-03-18
+Original Value: 18/03/2026
+Corrected Value: 2026-03-18
+Action Taken: auto_corrected
+Needs Approval: False
+
+--- Anomaly #20 ---
+Row: 29
+Type: format_whitespace_in_amount
+Severity: info
+Description: Amount has extra whitespace: " 1450 "
+Original Value:  1450 
+Corrected Value: 1450
+Action Taken: auto_corrected
+Needs Approval: False
+
+--- Anomaly #21 ---
+Row: 30
+Type: format_date_nonstandard
+Severity: info
+Description: Date "20/03/2026" parsed as DD/MM/YYYY → 2026-03-20
+Original Value: 20/03/2026
+Corrected Value: 2026-03-20
+Action Taken: auto_corrected
+Needs Approval: False
+
+--- Anomaly #22 ---
+Row: 31
+Type: format_date_nonstandard
+Severity: info
+Description: Date "22/03/2026" parsed as DD/MM/YYYY → 2026-03-22
+Original Value: 22/03/2026
+Corrected Value: 2026-03-22
+Action Taken: auto_corrected
+Needs Approval: False
+
+--- Anomaly #23 ---
+Row: 32
+Type: format_date_nonstandard
+Severity: info
+Description: Date "25/03/2026" parsed as DD/MM/YYYY → 2026-03-25
+Original Value: 25/03/2026
+Corrected Value: 2026-03-25
+Action Taken: auto_corrected
+Needs Approval: False
+
+--- Anomaly #24 ---
+Row: 33
+Type: format_date_nonstandard
+Severity: info
+Description: Date "28/03/2026" parsed as DD/MM/YYYY → 2026-03-28
+Original Value: 28/03/2026
+Corrected Value: 2026-03-28
+Action Taken: auto_corrected
+Needs Approval: False
+
+--- Anomaly #25 ---
+Row: 34
+Type: format_ambiguous_date
+Severity: warning
+Description: Date "04/05/2026" is ambiguous (DD/MM or MM/DD?). Using DD/MM/YYYY → 2026-05-04
+Original Value: 04/05/2026
+Corrected Value: 2026-05-04
+Action Taken: pending_approval
+Needs Approval: True
+
+--- Anomaly #26 ---
+Row: 6
+Type: duplicate_exact
+Severity: warning
+Description: Possible duplicate of row 5: "Dinner at Marina Bites" and "dinner - marina bites" - same date, payer, amount
+Original Value: dinner - marina bites
+Corrected Value: Duplicate of row 5
+Action Taken: pending_approval
+Needs Approval: True
+
+--- Anomaly #27 ---
+Row: 25
+Type: duplicate_conflict
+Severity: warning
+Description: Possible double-logged expense: row 23 ("Parasailing" 150 by Dev) vs row 25 ("Thalassa dinner" 2450 by Rohan). Note: "Aisha also logged this I think hers is wrong"
+Original Value: Dev:150 vs Rohan:2450
+Corrected Value: 
+Action Taken: pending_approval
+Needs Approval: True
+
+--- Anomaly #28 ---
+Row: 25
+Type: duplicate_conflict
+Severity: warning
+Description: Possible double-logged expense: row 24 ("Dinner at Thalassa" 2400 by Aisha) vs row 25 ("Thalassa dinner" 2450 by Rohan). Note: "Aisha also logged this I think hers is wrong"
+Original Value: Aisha:2400 vs Rohan:2450
+Corrected Value: 
+Action Taken: pending_approval
+Needs Approval: True
+
+--- Anomaly #29 ---
+Row: 14
+Type: settlement_as_expense
+Severity: warning
+Description: "Rohan paid Aisha back" appears to be a settlement/payment, not a shared expense. Converting to settlement record.
+Original Value: Rohan paid Aisha back
+Corrected Value: Converted to settlement
+Action Taken: converted
+Needs Approval: False
+
+--- Anomaly #30 ---
+Row: 38
+Type: settlement_as_expense
+Severity: warning
+Description: "Sam deposit share" appears to be a settlement/payment, not a shared expense. Converting to settlement record.
+Original Value: Sam deposit share
+Corrected Value: Converted to settlement
+Action Taken: converted
+Needs Approval: False
+
+--- Anomaly #31 ---
+Row: 31
+Type: zero_amount
+Severity: warning
+Description: "Dinner order Swiggy" has zero amount. Notes: "counted twice earlier - fixing later". Marking as cancelled.
+Original Value: 0
+Corrected Value: Cancelled
+Action Taken: auto_corrected
+Needs Approval: False
+
+--- Anomaly #32 ---
+Row: 26
+Type: negative_amount
+Severity: info
+Description: "Parasailing refund" has negative amount (-30 USD). Treating as a refund/credit.
+Original Value: -30
+Corrected Value: Treated as refund
+Action Taken: auto_corrected
+Needs Approval: False
+
+--- Anomaly #33 ---
+Row: 15
+Type: percentage_not_100
+Severity: error
+Description: Percentage split sums to 110% instead of 100%. Details: {'Aisha': Decimal('30'), 'Rohan': Decimal('30'), 'Priya': Decimal('30'), 'Meera': Decimal('20')}
+Original Value: 110%
+Corrected Value: 
+Action Taken: pending_approval
+Needs Approval: True
+
+--- Anomaly #34 ---
+Row: 32
+Type: percentage_not_100
+Severity: error
+Description: Percentage split sums to 110% instead of 100%. Details: {'Aisha': Decimal('30'), 'Rohan': Decimal('30'), 'Priya': Decimal('30'), 'Meera': Decimal('20')}
+Original Value: 110%
+Corrected Value: 
+Action Taken: pending_approval
+Needs Approval: True
+
+--- Anomaly #35 ---
+Row: 11
+Type: fuzzy_name_match
+Severity: warning
+Description: Payer "Priya S" might be "Priya". Mapping to "Priya".
+Original Value: Priya S
+Corrected Value: Priya
+Action Taken: pending_approval
+Needs Approval: True
+
+--- Anomaly #36 ---
+Row: 36
+Type: inactive_member_included
+Severity: warning
+Description: Meera is included in split for "Groceries BigBasket" dated 2026-04-02, but she moved out end of March.
+Original Value: Meera in split_with
+Corrected Value: Remove Meera from split
+Action Taken: pending_approval
+Needs Approval: True
+
+--- Anomaly #37 ---
+Row: 42
+Type: split_type_mismatch
+Severity: info
+Description: split_type is "equal" but split_details provided: {'Aisha': Decimal('1'), 'Rohan': Decimal('1'), 'Priya': Decimal('1'), 'Sam': Decimal('1')}. Using equal split, ignoring details.
+Original Value: equal with details {'Aisha': Decimal('1'), 'Rohan': Decimal('1'), 'Priya': Decimal('1'), 'Sam': Decimal('1')}
+Corrected Value: Using equal split
+Action Taken: auto_corrected
+Needs Approval: False
+
+--- Anomaly #38 ---
+Row: 23
+Type: temporary_participant
+Severity: info
+Description: "Dev'S Friend Kabir" appears to be a temporary/guest participant. Creating as guest user.
+Original Value: Dev'S Friend Kabir
+Corrected Value: Guest user: Dev'S Friend Kabir
+Action Taken: auto_corrected
+Needs Approval: False
+
+=======================================
+Severity Summary: 15 info, 20 warnings, 3 errors
+Action Summary: 17 auto-corrected, 19 pending approval, 2 converted, 0 skipped
+=======================================
