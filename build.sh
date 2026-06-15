@@ -5,7 +5,7 @@ set -o errexit
 echo "Building frontend..."
 cd frontend
 # Install Node.js dependencies
-npm install
+npm install --legacy-peer-deps
 # Build the React app
 npm run build
 cd ..
