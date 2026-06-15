@@ -63,27 +63,18 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # Database - parse DATABASE_URL
 DATABASE_URL = os.getenv('DATABASE_URL', '')
 if DATABASE_URL:
-    # parse postgresql://user:pass@host:port/dbname
-    import re
-    m = re.match(r'postgres(?:ql)?://([^:]+):([^@]+)@([^:]+):(\d+)/(.+?)(?:\?.*)?$', DATABASE_URL)
-    if m:
-        DATABASES = {
-            'default': {
-                'ENGINE': 'django.db.backends.postgresql',
-                'NAME': m.group(5),
-                'USER': m.group(1),
-                'PASSWORD': m.group(2),
-                'HOST': m.group(3),
-                'PORT': m.group(4),
-            }
+    from urllib.parse import urlparse, parse_qs
+    url = urlparse(DATABASE_URL)
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': url.path[1:],
+            'USER': url.username,
+            'PASSWORD': url.password,
+            'HOST': url.hostname,
+            'PORT': url.port or 5432,
         }
-    else:
-        DATABASES = {
-            'default': {
-                'ENGINE': 'django.db.backends.sqlite3',
-                'NAME': BASE_DIR / 'db.sqlite3',
-            }
-        }
+    }
 else:
     DATABASES = {
         'default': {
@@ -95,6 +86,7 @@ else:
 # Neon PostgreSQL needs sslmode
 if DATABASE_URL and 'neon' in DATABASE_URL:
     DATABASES['default']['OPTIONS'] = {'sslmode': 'require'}
+    DATABASES['default']['CONN_MAX_AGE'] = 600  # keep connections alive
 
 AUTH_USER_MODEL = 'accounts.User'
 

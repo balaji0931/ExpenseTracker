@@ -25,6 +25,7 @@ export default function ImportReport() {
   const [report, setReport] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [anomalyInputs, setAnomalyInputs] = useState({});
 
   const fetchReport = useCallback(async () => {
     try {
@@ -41,12 +42,20 @@ export default function ImportReport() {
     fetchReport();
   }, [fetchReport]);
 
+  const handleInputChange = (anomalyId, value) => {
+    setAnomalyInputs((prev) => ({ ...prev, [anomalyId]: value }));
+  };
+
   const handleApprove = async (anomalyId, approved) => {
     try {
-      await api.approveAnomaly(anomalyId, approved);
+      const data = { approved };
+      if (anomalyInputs[anomalyId] !== undefined) {
+        data.corrected_value = anomalyInputs[anomalyId];
+      }
+      await api.approveAnomaly(anomalyId, data);
       fetchReport();
-    } catch {
-      /* ignore */
+    } catch (err) {
+      console.error('Failed to approve anomaly', err);
     }
   };
 
@@ -126,6 +135,18 @@ export default function ImportReport() {
 
               {a.requires_approval && !a.approved && a.approved === null && (
                 <div className="anomaly-actions">
+                  {a.anomaly_type === 'missing_payer' && (
+                    <div style={{ marginBottom: '0.5rem' }}>
+                      <input 
+                        type="text" 
+                        placeholder="Enter payer name" 
+                        className="form-control" 
+                        value={anomalyInputs[a.id] || ''}
+                        onChange={(e) => handleInputChange(a.id, e.target.value)}
+                        style={{ padding: '0.25rem 0.5rem', borderRadius: '4px', border: '1px solid #ccc', marginRight: '0.5rem' }}
+                      />
+                    </div>
+                  )}
                   <button className="btn btn-sm btn-success" onClick={() => handleApprove(a.id, true)}>
                     Approve
                   </button>

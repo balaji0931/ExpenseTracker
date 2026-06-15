@@ -2,6 +2,7 @@ from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 
 from django.contrib.auth import get_user_model
+from django.db import transaction
 from rest_framework import status
 from rest_framework.parsers import MultiPartParser, FormParser
 from rest_framework.permissions import AllowAny
@@ -24,6 +25,11 @@ CORE_MEMBERS = {'Aisha', 'Rohan', 'Priya', 'Meera', 'Dev', 'Sam'}
 USD_EXCHANGE_RATE = Decimal('85.0')
 
 
+# In-memory caches for import performance
+_user_cache = {}
+_membership_cache = set()
+
+
 def _get_or_create_user(name):
     """Get or create a user by display name. Returns (user, created)."""
     if not name:
@@ -40,8 +46,13 @@ def _get_or_create_user(name):
 
     username = clean_name.lower().replace(' ', '_').replace("'", '')
 
+    # Check cache first
+    if username in _user_cache:
+        return _user_cache[username], False
+
     try:
         user = User.objects.get(username=username)
+        _user_cache[username] = user
         return user, False
     except User.DoesNotExist:
         user = User.objects.create_user(
@@ -49,6 +60,7 @@ def _get_or_create_user(name):
             password='password123',
             is_guest=is_guest,
         )
+        _user_cache[username] = user
         return user, True
 
 
@@ -56,6 +68,11 @@ def _ensure_membership(group, user, expense_date):
     """Ensure user has a membership in the group covering the expense date."""
     if not user or not expense_date:
         return
+
+    cache_key = (group.id, user.id)
+    if cache_key in _membership_cache:
+        return
+
     existing = GroupMembership.objects.filter(
         group=group, user=user
     ).order_by('joined_at').first()
@@ -67,6 +84,7 @@ def _ensure_membership(group, user, expense_date):
         GroupMembership.objects.create(
             group=group, user=user, joined_at=expense_date
         )
+    _membership_cache.add(cache_key)
 
 
 def _calculate_shares(row, amount_inr, participant_users):
@@ -177,12 +195,24 @@ class ImportCSVView(APIView):
         parsed_rows, all_anomalies = detect_anomalies(
             parsed_rows, all_anomalies
         )
-
         # Determine the importing user
         if request.user.is_authenticated:
             importing_user = request.user
         else:
             importing_user, _ = _get_or_create_user('Aisha')
+
+        # Wrap all DB writes in a single transaction for performance
+        # (avoids hundreds of individual round-trips to remote Neon DB)
+        return self._process_import(
+            group, importing_user, csv_file, parsed_rows, all_anomalies
+        )
+
+    @transaction.atomic
+    def _process_import(self, group, importing_user, csv_file, parsed_rows, all_anomalies):
+        # Clear caches for fresh import
+        global _user_cache, _membership_cache
+        _user_cache = {}
+        _membership_cache = set()
 
         # Create import report
         report = ImportReport.objects.create(

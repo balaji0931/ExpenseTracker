@@ -13,8 +13,8 @@ api.interceptors.request.use((config) => {
 });
 
 // ── Auth ──────────────────────────────────────────────
-export const register = (username, email, password) =>
-  api.post('/auth/register/', { username, email, password });
+export const register = (username, email, password, password2) =>
+  api.post('/auth/register/', { username, email, password, password2 });
 
 export const login = (username, password) =>
   api.post('/auth/login/', { username, password });
@@ -33,23 +33,23 @@ export const createGroup = (data) => api.post('/groups/', data);
 export const getGroup = (id) => api.get(`/groups/${id}/`);
 
 export const addMember = (groupId, data) =>
-  api.post(`/groups/${groupId}/add_member/`, data);
+  api.post(`/groups/${groupId}/members/`, data);
 
-export const updateMember = (groupId, data) =>
-  api.post(`/groups/${groupId}/update_member/`, data);
+export const updateMember = (groupId, membershipId, data) =>
+  api.patch(`/groups/${groupId}/members/${membershipId}/`, data);
 
 export const getBalances = (groupId) =>
   api.get(`/groups/${groupId}/balances/`);
 
 export const getSuggestedSettlements = (groupId) =>
-  api.get(`/groups/${groupId}/suggested_settlements/`);
+  api.get(`/groups/${groupId}/settlements/suggested/`);
 
 // ── Expenses ──────────────────────────────────────────
 export const listExpenses = (groupId) =>
-  api.get('/expenses/', { params: { group: groupId } });
+  api.get(`/expenses/groups/${groupId}/expenses/`);
 
 export const createExpense = (groupId, data) =>
-  api.post('/expenses/', { ...data, group: groupId });
+  api.post(`/expenses/groups/${groupId}/expenses/`, data);
 
 export const updateExpense = (id, data) =>
   api.patch(`/expenses/${id}/`, data);
@@ -58,17 +58,16 @@ export const deleteExpense = (id) => api.delete(`/expenses/${id}/`);
 
 // ── Settlements ───────────────────────────────────────
 export const listSettlements = (groupId) =>
-  api.get('/settlements/', { params: { group: groupId } });
+  api.get(`/expenses/groups/${groupId}/settlements/`);
 
 export const createSettlement = (groupId, data) =>
-  api.post('/settlements/', { ...data, group: groupId });
+  api.post(`/expenses/groups/${groupId}/settlements/`, data);
 
 // ── Imports ───────────────────────────────────────────
 export const uploadCSV = (groupId, file) => {
   const formData = new FormData();
   formData.append('file', file);
-  formData.append('group', groupId);
-  return api.post('/import/upload/', formData, {
+  return api.post(`/import/${groupId}/upload/`, formData, {
     headers: { 'Content-Type': 'multipart/form-data' },
   });
 };
@@ -76,7 +75,7 @@ export const uploadCSV = (groupId, file) => {
 export const getImportReport = (reportId) =>
   api.get(`/import/reports/${reportId}/`);
 
-export const approveAnomaly = (anomalyId, approved) =>
-  api.post(`/import/anomalies/${anomalyId}/approve/`, { approved });
+export const approveAnomaly = (anomalyId, data) =>
+  api.patch(`/import/anomalies/${anomalyId}/approve/`, data);
 
 export default api;
